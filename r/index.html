@@ -55,12 +55,12 @@ const I18N = {
     replyOk:(f,a)=>`我確認了：${f} 請款 ${a}`, replyNo:(f,a)=>`這筆我不認：${f} 請款 ${a}`, receipt:'回執：', gen:'— 由代付帳產生',
     privacy:'這個連結裡的內容只存在連結本身與你們的對話中。代付帳沒有伺服器，不會經手或保存任何內容。',
     ackTitle:'這是一張回執', ackBody:'請在代付帳中開啟，它會自動對回你傳出的請款。', bad:'這個連結無法讀取。', newer:'這個連結來自較新版本的代付帳。', date:'日期'},
-  'zh-Hans': {brand:'代付帳 · 请款卡', asks:'请你还', reason:'事由', type:'类型', paid:'我先代付', to:'给', split:(t,n,s)=>`这是分摊：<b>${t} ÷ ${n} 人</b>，你的份 ${s}。`, cta:'点下方按钮确认', ctaSub:(f)=>`确认后 ${f} 会收到回执`, pending:'待确认', ok:'已确认',
-    openApp:'在代付帳中打开', openAppSub:'确认后自动记进你的账本，并回传回执', iconfirm:'我确认了（没有 App 也可以）', idecline:'这笔不对，拒绝', getapp:'下载代付帳',
+  'zh-Hans': {brand:'代付帐 · 请款卡', asks:'请你还', reason:'事由', type:'类型', paid:'我先代付', to:'给', split:(t,n,s)=>`这是分摊：<b>${t} ÷ ${n} 人</b>，你的份 ${s}。`, cta:'点下方按钮确认', ctaSub:(f)=>`确认后 ${f} 会收到回执`, pending:'待确认', ok:'已确认',
+    openApp:'在代付帐中打开', openAppSub:'确认后自动记进你的账本，并回传回执', iconfirm:'我确认了（没有 App 也可以）', idecline:'这笔不对，拒绝', getapp:'下载代付帐',
     replyLabel:(f)=>`把这段回复传给 ${f}（已复制）`, copy:'复制', copied:'已复制', sendback:(f)=>`传回给 ${f}`,
-    replyOk:(f,a)=>`我确认了：${f} 请款 ${a}`, replyNo:(f,a)=>`这笔我不认：${f} 请款 ${a}`, receipt:'回执：', gen:'— 由代付帳产生',
-    privacy:'这个链接里的内容只存在链接本身与你们的对话中。代付帳没有服务器，不会经手或保存任何内容。',
-    ackTitle:'这是一张回执', ackBody:'请在代付帳中打开，它会自动对回你发出的请款。', bad:'这个链接无法读取。', newer:'这个链接来自较新版本的代付帳。', date:'日期'},
+    replyOk:(f,a)=>`我确认了：${f} 请款 ${a}`, replyNo:(f,a)=>`这笔我不认：${f} 请款 ${a}`, receipt:'回执：', gen:'— 由代付帐产生',
+    privacy:'这个链接里的内容只存在链接本身与你们的对话中。代付帐没有服务器，不会经手或保存任何内容。',
+    ackTitle:'这是一张回执', ackBody:'请在代付帐中打开，它会自动对回你发出的请款。', bad:'这个链接无法读取。', newer:'这个链接来自较新版本的代付帐。', date:'日期'},
   'en': {brand:'OWELY · PAYMENT REQUEST', asks:'asks you to pay back', reason:'For', type:'Type', paid:'They paid first', to:'To', split:(t,n,s)=>`Split: <b>${t} ÷ ${n} people</b>, your share ${s}.`, cta:'Tap a button below to confirm', ctaSub:(f)=>`${f} gets a receipt once you confirm`, pending:'PENDING', ok:'CONFIRMED',
     openApp:'Open in Owely', openAppSub:'Confirm, record it in your ledger, and send a receipt back', iconfirm:'I confirm (no app needed)', idecline:'This is wrong, decline', getapp:'Get Owely',
     replyLabel:(f)=>`Send this reply to ${f} (copied)`, copy:'Copy', copied:'Copied', sendback:(f)=>`Send back to ${f}`,
@@ -88,9 +88,9 @@ function pickLang(){ const n=(navigator.language||'zh-Hant').toLowerCase(); if(n
 let lang = pickLang();
 function b64urlDecode(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return decodeURIComponent(escape(atob(s))); }
 function b64urlEncode(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-function money(amt,cur){ const n=Number(amt); const dec=['TWD','JPY','KRW'].includes(cur)?0:2; return (SYM[cur]||cur+' ')+n.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:dec}); }
+function money(amt,cur){ const n=Number(amt); const dec=['TWD','JPY','KRW'].includes(cur)?0:2; return (SYM[cur]||cur+' ')+n.toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:2}); }
 function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function fmtDate(iso){ const d=new Date(iso); return isNaN(d)?'':`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`; }
+function fmtDate(iso){ const d=new Date(iso); return isNaN(d)?'':d.toLocaleDateString(undefined,{year:'numeric',month:'2-digit',day:'2-digit'}); }
 
 function parse(){ const h=location.hash.replace(/^#/,''); if(!h) return {error:'bad'}; try{ const o=JSON.parse(b64urlDecode(h)); if((o.v||1)>1) return {error:'newer'}; if(o.t==='req'||o.t==='ack') return {payload:o,raw:h}; return {error:'bad'}; }catch(e){ return {error:'bad'}; } }
 
