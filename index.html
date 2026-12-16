@@ -55,7 +55,7 @@
       <h2>通知</h2>
       <p>若你開啟連線通知，對方記帳或加入你的邀請時，Apple 的 iCloud 會直接推送一則通知到你的裝置。通知不含金額、事由或對方姓名。通知由 Apple 傳送，我們沒有伺服器參與，也不會取得你裝置的推播識別碼。你可以在 App 的設定或 iOS「設定 → 通知」關閉。</p>
       <h2>匿名使用統計</h2>
-      <p>2.1 版起，App 每天最多一次，向 Apple CloudKit 寫入一筆匿名紀錄：日期、App 版本、語言與地區、是否為 Pro、聯絡人數與記帳筆數的大致級距、連線與邀請的次數。紀錄不含姓名、聯絡人、金額、事由、照片或裝置識別碼。Apple 會為每筆紀錄附上一個本 App 專用的匿名帳號代碼，我們無法由它得知你是誰。這些統計只用來了解有多少人在使用、哪些功能有用，不用於廣告或追蹤，也不提供給第三方。第一次開啟 2.1 版時，App 會先顯示這項說明與開關；在你按下「開始使用」之前不會傳送任何統計。之後也可以隨時在「設定 → 匿名使用統計」關閉。</p>
+      <p>2.1 版起，App 每天最多一次，向 Apple CloudKit 寫入一筆匿名紀錄：日期、App 版本、語言與地區、是否為 Pro（購買或兌換代碼）、聯絡人數與記帳筆數的大致級距、連線與邀請的次數。紀錄不含姓名、聯絡人、金額、事由、照片或裝置識別碼。Apple 會為每筆紀錄附上一個本 App 專用的匿名帳號代碼，我們無法由它得知你是誰。這些統計只用來了解有多少人在使用、哪些功能有用，不用於廣告或追蹤，也不提供給第三方。第一次開啟 2.1 版時，App 會先顯示這項說明與開關；在你按下「開始使用」之前不會傳送任何統計。之後也可以隨時在「設定 → 匿名使用統計」關閉。</p>
       <h2>付費</h2>
       <p>Pro 為一次性買斷，購買與退款皆由 Apple App Store 處理，我們無法取得你的付款資訊。</p>
       <h2>資料刪除</h2>
@@ -69,21 +69,21 @@
     <p class="hero">一句话版本：你的账目只存在你自己的设备与你自己的 iCloud，我们看不到。我们只收匿名的使用统计，而且可以关掉。</p>
     <div class="card">
       <h2>我们收集什么</h2>
-      <p>你的账目、联系人、照片凭证我们都收不到也看不到。代付帳没有自己的服务器、没有账号系统、没有广告 SDK、没有第三方分析工具。你记录的数据只存储在你设备的本机数据库，以及（若你的设备已登入 iCloud）由 Apple 以你的身份保管的 iCloud 数据库中。唯一的例外是下方说明的匿名使用统计。</p>
+      <p>你的账目、联系人、照片凭证我们都收不到也看不到。代付帐没有自己的服务器、没有账号系统、没有广告 SDK、没有第三方分析工具。你记录的数据只存储在你设备的本机数据库，以及（若你的设备已登入 iCloud）由 Apple 以你的身份保管的 iCloud 数据库中。唯一的例外是下方说明的匿名使用统计。</p>
       <h2>照片、日历与 Face ID</h2>
       <p>App 只在你主动使用对应功能时，向 iOS 申请相册（附加凭证照片）、日历（创建到期提醒）与 Face ID（应用锁）权限。这些操作全部在设备本地完成；收据金额识别使用 Apple 设备端文字识别，图片不会离开你的设备。</p>
       <h2>iCloud 同步</h2>
-      <p>1.2 版起，若你的设备已登录 iCloud，账目会通过 Apple 的 CloudKit 私人数据库在你自己的设备之间同步。这些数据存放在你的 iCloud 账户下、计入你的 iCloud 空间，由 Apple 加密保管；我们没有服务器，也无法读取。你可以在 iOS「设置 → Apple 账户 → iCloud」关闭代付帳的同步，数据仍会完整保留在设备上。</p>
+      <p>1.2 版起，若你的设备已登录 iCloud，账目会通过 Apple 的 CloudKit 私人数据库在你自己的设备之间同步。这些数据存放在你的 iCloud 账户下、计入你的 iCloud 空间，由 Apple 加密保管；我们没有服务器，也无法读取。你可以在 iOS「设置 → Apple 账户 → iCloud」关闭代付帐的同步，数据仍会完整保留在设备上。</p>
       <h2>联系人连线</h2>
       <p>2.1 版起，你可以邀请另一位用户与你的某位联系人「连线」。连线后，你之后为这位联系人记的账（类型、金额、币别、日期、事由、场景名称）以及你在 App 里设置的显示名称，会存进一个只有你们两人能访问的 iCloud 共享区。这个共享区放在发起邀请那一方的 iCloud 账户底下，由 Apple 保管，我们无法读取。2.1.1 版起，连线之前为这位联系人记的账，只有在连线成立后、你自己按下「传给对方确认」时才会放进去；你没按就不会。其他联系人的账目、照片凭证都不会放进去。对方看得到 Apple 为这个 App 生成的匿名账户代码，看不到你的 Apple ID、电话或电子邮件。邀请链接里含有你的显示名称与共享链接，经由你自己选择的通讯软件发送；邀请网页不会把这些内容传给任何服务器。任一方都可以随时解除连线，已经记进各自账本的数据会保留在各自的设备上。</p>
       <h2>通知</h2>
       <p>若你开启连线通知，对方记账或加入你的邀请时，Apple 的 iCloud 会直接推送一则通知到你的设备。通知不含金额、事由或对方姓名。通知由 Apple 发送，我们没有服务器参与，也不会取得你设备的推送标识符。你可以在 App 的设置或 iOS「设置 → 通知」关闭。</p>
       <h2>匿名使用统计</h2>
-      <p>2.1 版起，App 每天最多一次，向 Apple CloudKit 写入一条匿名记录：日期、App 版本、语言与地区、是否为 Pro、联系人数与记账笔数的大致区间、连线与邀请的次数。记录不含姓名、联系人、金额、事由、照片或设备标识符。Apple 会为每条记录附上一个本 App 专用的匿名账户代码，我们无法由它得知你是谁。这些统计只用来了解有多少人在使用、哪些功能有用，不用于广告或追踪，也不提供给第三方。首次打开 2.1 版时，App 会先显示这项说明与开关；在你按下「开始使用」之前不会传送任何统计。之后也可以随时在「设置 → 匿名使用统计」关闭。</p>
+      <p>2.1 版起，App 每天最多一次，向 Apple CloudKit 写入一条匿名记录：日期、App 版本、语言与地区、是否为 Pro（购买或兑换代码）、联系人数与记账笔数的大致区间、连线与邀请的次数。记录不含姓名、联系人、金额、事由、照片或设备标识符。Apple 会为每条记录附上一个本 App 专用的匿名账户代码，我们无法由它得知你是谁。这些统计只用来了解有多少人在使用、哪些功能有用，不用于广告或追踪，也不提供给第三方。首次打开 2.1 版时，App 会先显示这项说明与开关；在你按下「开始使用」之前不会传送任何统计。之后也可以随时在「设置 → 匿名使用统计」关闭。</p>
       <h2>付费</h2>
       <p>Pro 为一次性买断，购买与退款均由 Apple App Store 处理，我们无法获取你的付款信息。</p>
       <h2>数据删除</h2>
-      <p>删除 App 即删除全部数据。我们没有你的任何副本。 若曾开启 iCloud 同步，另可在 iOS「设置 → Apple 账户 → iCloud → 管理账户储存空间」删除代付帳的 iCloud 数据。 连线的共享数据：解除连线后，发起邀请的一方可在同一处删除；加入的一方解除连线后即无法再访问。</p>
+      <p>删除 App 即删除全部数据。我们没有你的任何副本。 若曾开启 iCloud 同步，另可在 iOS「设置 → Apple 账户 → iCloud → 管理账户储存空间」删除代付帐的 iCloud 数据。 连线的共享数据：解除连线后，发起邀请的一方可在同一处删除；加入的一方解除连线后即无法再访问。</p>
       <h2>联系我们</h2>
       <p>对本政策有任何疑问：<a href="mailto:xunstudio.support@gmail.com">xunstudio.support@gmail.com</a></p>
     </div>
@@ -103,7 +103,7 @@
       <h2>Notifications</h2>
       <p>If you turn on link notifications, Apple’s iCloud sends a notification straight to your device when the other person records an entry or joins your invite. Notifications contain no amounts, notes or names. They are delivered by Apple; no server of ours is involved and we never receive your device’s push token. You can turn them off in the app’s Settings or in iOS Settings → Notifications.</p>
       <h2>Anonymous usage statistics</h2>
-      <p>Starting with version 2.1, at most once a day the app writes one anonymous record to Apple CloudKit: the date, app version, language and region, whether Pro is unlocked, rough ranges for your number of contacts and entries, and counts of links and invitations. It never includes names, contacts, amounts, notes, photos or device identifiers. Apple attaches an anonymous, app-specific account code to each record; we cannot tell who you are from it. We use these statistics only to understand how many people use Owely and which features help. They are not used for advertising or tracking and are not shared with third parties. The first time you open version 2.1, the app shows this explanation with a switch; nothing is sent before you tap “Get Started”. You can also turn it off anytime in Settings → Anonymous Usage Statistics.</p>
+      <p>Starting with version 2.1, at most once a day the app writes one anonymous record to Apple CloudKit: the date, app version, language and region, whether Pro is unlocked (by purchase or by code), rough ranges for your number of contacts and entries, and counts of links and invitations. It never includes names, contacts, amounts, notes, photos or device identifiers. Apple attaches an anonymous, app-specific account code to each record; we cannot tell who you are from it. We use these statistics only to understand how many people use Owely and which features help. They are not used for advertising or tracking and are not shared with third parties. The first time you open version 2.1, the app shows this explanation with a switch; nothing is sent before you tap “Get Started”. You can also turn it off anytime in Settings → Anonymous Usage Statistics.</p>
       <h2>Purchases</h2>
       <p>Pro is a one-time purchase handled entirely by the Apple App Store. We never see your payment information.</p>
       <h2>Deleting your data</h2>
@@ -127,7 +127,7 @@
       <h2>通知</h2>
       <p>連携の通知をオンにすると、相手が記録したとき、または招待に参加したときに、Apple の iCloud から端末へ直接通知が届きます。通知に金額、メモ、名前は含まれません。通知は Apple が配信し、当方のサーバーは関与せず、端末のプッシュトークンを当方が受け取ることもありません。アプリの設定、または iOS の「設定 → 通知」でオフにできます。</p>
       <h2>匿名の利用統計</h2>
-      <p>バージョン 2.1 以降、アプリは 1 日に最大 1 回、Apple CloudKit に匿名の記録を 1 件書き込みます：日付、アプリのバージョン、言語と地域、Pro かどうか、連絡先数と記録件数のおおよその範囲、連携と招待の回数。名前、連絡先、金額、内容、写真、端末識別子は含みません。Apple が各記録にこのアプリ専用の匿名アカウントコードを付与しますが、当方はそこからあなたを特定できません。統計は利用者数と役立つ機能の把握にのみ使い、広告やトラッキングには使用せず、第三者にも提供しません。バージョン 2.1 を初めて開いたときに、この説明とスイッチを表示します。「はじめる」をタップするまで統計は送信されません。その後も「設定 → 匿名の利用統計」でいつでもオフにできます。</p>
+      <p>バージョン 2.1 以降、アプリは 1 日に最大 1 回、Apple CloudKit に匿名の記録を 1 件書き込みます：日付、アプリのバージョン、言語と地域、Pro かどうか（購入またはコード）、連絡先数と記録件数のおおよその範囲、連携と招待の回数。名前、連絡先、金額、内容、写真、端末識別子は含みません。Apple が各記録にこのアプリ専用の匿名アカウントコードを付与しますが、当方はそこからあなたを特定できません。統計は利用者数と役立つ機能の把握にのみ使い、広告やトラッキングには使用せず、第三者にも提供しません。バージョン 2.1 を初めて開いたときに、この説明とスイッチを表示します。「はじめる」をタップするまで統計は送信されません。その後も「設定 → 匿名の利用統計」でいつでもオフにできます。</p>
       <h2>購入について</h2>
       <p>Pro は買い切りで、購入・返金はすべて Apple App Store が処理します。当方が支払い情報を知ることはありません。</p>
       <h2>データの削除</h2>
@@ -151,7 +151,7 @@
       <h2>알림</h2>
       <p>연결 알림을 켜면 상대가 내역을 기록하거나 초대에 참여할 때 Apple의 iCloud가 기기로 직접 알림을 보냅니다. 알림에는 금액, 메모, 이름이 포함되지 않습니다. 알림은 Apple이 전송하며 당사 서버는 관여하지 않고 기기의 푸시 토큰도 당사가 받지 않습니다. 앱 설정 또는 iOS ‘설정 → 알림’에서 끌 수 있습니다.</p>
       <h2>익명 사용 통계</h2>
-      <p>2.1 버전부터 앱은 하루 최대 한 번 Apple CloudKit에 익명 기록 한 건을 씁니다: 날짜, 앱 버전, 언어와 지역, Pro 여부, 연락처 수와 기록 건수의 대략적인 구간, 연결 및 초대 횟수. 이름, 연락처, 금액, 사유, 사진, 기기 식별자는 포함하지 않습니다. Apple이 각 기록에 이 앱 전용 익명 계정 코드를 붙이지만 당사는 이를 통해 사용자가 누구인지 알 수 없습니다. 통계는 이용자 수와 유용한 기능을 파악하는 데만 쓰이며 광고나 추적에 쓰지 않고 제3자에게 제공하지 않습니다. 버전 2.1을 처음 열면 이 안내와 스위치를 먼저 보여 드리며, ‘시작하기’를 누르기 전에는 통계를 전송하지 않습니다. 이후에도 ‘설정 → 익명 사용 통계’에서 언제든 끌 수 있습니다.</p>
+      <p>2.1 버전부터 앱은 하루 최대 한 번 Apple CloudKit에 익명 기록 한 건을 씁니다: 날짜, 앱 버전, 언어와 지역, Pro 여부(구매 또는 코드), 연락처 수와 기록 건수의 대략적인 구간, 연결 및 초대 횟수. 이름, 연락처, 금액, 사유, 사진, 기기 식별자는 포함하지 않습니다. Apple이 각 기록에 이 앱 전용 익명 계정 코드를 붙이지만 당사는 이를 통해 사용자가 누구인지 알 수 없습니다. 통계는 이용자 수와 유용한 기능을 파악하는 데만 쓰이며 광고나 추적에 쓰지 않고 제3자에게 제공하지 않습니다. 버전 2.1을 처음 열면 이 안내와 스위치를 먼저 보여 드리며, ‘시작하기’를 누르기 전에는 통계를 전송하지 않습니다. 이후에도 ‘설정 → 익명 사용 통계’에서 언제든 끌 수 있습니다.</p>
       <h2>구매</h2>
       <p>Pro는 일회성 구매이며 결제와 환불은 모두 Apple App Store가 처리합니다. 당사는 결제 정보를 볼 수 없습니다.</p>
       <h2>데이터 삭제</h2>
@@ -161,7 +161,7 @@
     </div>
   </section>
 
-  <footer>XunStudio · 最後更新 / Last updated: 2026-11-24</footer>
+  <footer>XunStudio · 最後更新 / Last updated: 2026-12-08</footer>
 </div>
 <script>
   const btns = document.querySelectorAll('#langs button');
